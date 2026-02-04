@@ -1,341 +1,274 @@
-# Competitive Analysis Framework
+# 竞品分析框架
 
-This document provides detailed templates and scoring rubrics for structured competitive analysis.
-
-## Competitor Profile Template
-
-Use this template for each competitor analyzed:
-
-### Company Overview
-- **Company Name**: 
-- **Founded**: 
-- **Headquarters**: 
-- **Team Size**: 
-- **Funding Status**: 
-- **Key Investors**: 
-- **Leadership Team**: 
-
-### Product Analysis
-
-#### Core Capabilities
-List primary features and capabilities organized by category:
-
-**Category 1: [e.g., Core Features]**
-- Feature A: [Description, maturity level]
-- Feature B: [Description, maturity level]
-- Feature C: [Description, maturity level]
-
-**Category 2: [e.g., Integrations]**
-- Integration A: [Description, depth]
-- Integration B: [Description, depth]
-
-**Category 3: [e.g., Platform Features]**
-- Platform Feature A: [Description]
-- Platform Feature B: [Description]
-
-#### Technology Stack
-- **Frontend**: 
-- **Backend**: 
-- **Infrastructure**: 
-- **Data Storage**: 
-- **APIs**: 
-
-#### Unique Differentiation
-What makes this product unique in the market:
-- Differentiator 1
-- Differentiator 2
-- Differentiator 3
-
-### Market Positioning
-
-#### Target Audience
-- **Primary Segments**: [e.g., Enterprise, SMB, Individual]
-- **Industry Verticals**: [e.g., Healthcare, Finance, E-commerce]
-- **Company Size**: [e.g., 10-50, 50-500, 500+]
-- **Geography**: [e.g., North America, Global, Europe]
-
-#### Value Proposition
-[Main value proposition in 1-2 sentences]
-
-#### Messaging Themes
-- Theme 1: [Example: "AI-powered automation"]
-- Theme 2: [Example: "Enterprise security"]
-- Theme 3: [Example: "Ease of use"]
-
-### Business Model
-
-#### Pricing Structure
-- **Pricing Model**: [Freemium, Subscription, Usage-based, Enterprise]
-- **Starting Price**: $X/month or unit
-- **Tiers**: 
-  - Free/Trial: [Features]
-  - Basic: $X - [Features]
-  - Professional: $X - [Features]
-  - Enterprise: Custom - [Features]
-
-#### Sales Motion
-- **Primary Channel**: [Self-serve, Sales-led, Hybrid]
-- **Customer Acquisition**: [PLG, Marketing, Direct Sales]
-- **Average Deal Size**: [If known]
-- **Sales Cycle**: [If known]
-
-### Go-to-Market Strategy
-
-#### Marketing Approach
-- **Content Marketing**: [Blog frequency, topics, quality]
-- **SEO Focus**: [Keyword strategy, content volume]
-- **Paid Advertising**: [Channels observed]
-- **Events/Webinars**: [Frequency, topics]
-
-#### Social Media Presence
-- **LinkedIn**: [Follower count, engagement, posting frequency]
-- **Twitter/X**: [Follower count, engagement, posting frequency]
-- **Reddit/Communities**: [Presence, engagement level]
-- **Product Hunt**: [Launch history, reviews]
-
-#### Community & Ecosystem
-- **Community Size**: [Active users, forum members]
-- **Partner Ecosystem**: [Integration partners, technology partners]
-- **Developer Program**: [API access, documentation quality]
-
-### Competitive Assessment
-
-#### Strengths (Evidence-Based)
-1. **[Strength 1]**: [Evidence from reviews, features, market position]
-2. **[Strength 2]**: [Evidence]
-3. **[Strength 3]**: [Evidence]
-
-#### Weaknesses (Evidence-Based)
-1. **[Weakness 1]**: [Evidence from reviews, gaps, complaints]
-2. **[Weakness 2]**: [Evidence]
-3. **[Weakness 3]**: [Evidence]
-
-#### Customer Sentiment
-**Positive Themes** (from reviews):
-- Theme 1: [Quote or paraphrase from multiple sources]
-- Theme 2: [Quote or paraphrase]
-
-**Negative Themes** (from reviews):
-- Theme 1: [Quote or paraphrase from multiple sources]
-- Theme 2: [Quote or paraphrase]
-
-**NPS/Rating** (if available):
-- G2: X.X/5.0 (Y reviews)
-- Capterra: X.X/5.0 (Y reviews)
-- TrustRadius: X.X/10.0 (Y reviews)
-
-### Recent Developments
-- **[Date]**: [Funding round, product launch, partnership]
-- **[Date]**: [Major announcement or development]
-- **[Date]**: [Significant milestone]
-
-### Trajectory Assessment
-[Forward-looking analysis based on recent activities, funding, hiring, product roadmap signals]
-
-**Growth Indicators**:
-- Hiring velocity: [Increasing/Stable/Decreasing]
-- Product releases: [Accelerating/Steady/Slowing]
-- Market expansion: [New segments, geographies]
-
-**Strategic Direction**:
-[Analysis of where the company seems to be heading]
+本文档提供竞品分析的结构化模板和评分标准，聚焦于产品、营销和社媒表现。
 
 ---
 
-## Feature Comparison Matrix Template
+## 竞品档案模板
 
-Create a table comparing key capabilities across competitors:
+每个竞品使用此模板记录关键信息：
 
-| Feature Category | Your Product | Competitor A | Competitor B | Competitor C | Market Leader |
-|------------------|--------------|--------------|--------------|--------------|---------------|
-| **Core Feature 1** | ✅ Yes | ✅ Yes | ❌ No | ⚠️ Limited | ✅ Yes |
-| **Core Feature 2** | ✅ Yes | ⚠️ Limited | ✅ Yes | ✅ Yes | ✅ Yes |
-| **Advanced Feature 1** | ✅ Yes | ❌ No | ❌ No | ⚠️ Beta | ✅ Yes |
-| **Integration A** | ✅ Native | ⚠️ Via API | ❌ No | ✅ Native | ✅ Native |
-| **Platform Feature** | ⚠️ Roadmap | ✅ Yes | ✅ Yes | ❌ No | ✅ Yes |
+### 基础信息
 
-**Legend**:
-- ✅ Yes: Fully supported, production-ready
-- ⚠️ Limited/Beta: Partially supported or in beta
-- ❌ No: Not available
-- 🚀 Roadmap: Announced for future release
+| 字段 | 内容 |
+|------|------|
+| **竞品名称** | |
+| **官网** | |
+| **品牌定位** | [一句话] |
+| **目标人群** | |
+| **核心Slogan** | |
 
 ---
 
-## Pricing Comparison Template
+### 产品分析
 
-| Tier | Your Product | Competitor A | Competitor B | Competitor C |
-|------|--------------|--------------|--------------|--------------|
-| **Free/Trial** | [Details] | [Details] | [Details] | [Details] |
-| **Starter** | $X/mo<br>[Key features] | $X/mo<br>[Key features] | $X/mo<br>[Key features] | $X/mo<br>[Key features] |
-| **Professional** | $X/mo<br>[Key features] | $X/mo<br>[Key features] | $X/mo<br>[Key features] | $X/mo<br>[Key features] |
-| **Enterprise** | Custom<br>[Key features] | Custom<br>[Key features] | Custom<br>[Key features] | Custom<br>[Key features] |
+#### 产品矩阵
 
-**Pricing Model Notes**:
-- Competitor A: [Usage-based, per seat, etc.]
-- Competitor B: [Annual discount structure]
-- Competitor C: [Volume pricing]
+| 产品线 | 代表产品 | 价格区间 | 核心卖点 |
+|--------|----------|----------|----------|
+| 系列A | [产品名] | ¥XX-¥XX | [卖点] |
+| 系列B | [产品名] | ¥XX-¥XX | [卖点] |
 
----
+#### 主推产品
 
-## Market Positioning Map Template
+**产品1**：
+- 名称：
+- 定价：
+- 卖点关键词：
+- 目标场景：
 
-Create a 2x2 or 2x3 positioning map based on key dimensions:
+**产品2**：
+- 名称：
+- 定价：
+- 卖点关键词：
+- 目标场景：
 
-**Example Dimensions**:
-- X-axis: Price (Low → High)
-- Y-axis: Feature Complexity (Simple → Advanced)
+#### 新品动态
 
-**Alternative Dimensions**:
-- Technical vs. Non-technical users
-- SMB vs. Enterprise focus
-- Breadth vs. Depth of features
-- Ease of use vs. Power/flexibility
+| 新品名称 | 上市时间 | 核心卖点 | 定价策略 |
+|----------|----------|----------|----------|
+| [名称] | [时间] | [卖点] | [价格/策略] |
 
-Place each competitor on the map with rationale.
+#### 产品差异化
 
----
-
-## SWOT Analysis Template
-
-### Strengths
-- [Internal capability or advantage]
-- [Market position strength]
-- [Product/technology strength]
-
-### Weaknesses
-- [Internal limitation or gap]
-- [Product weakness]
-- [Resource constraint]
-
-### Opportunities
-- [Market trend to leverage]
-- [Underserved segment]
-- [Technology shift]
-
-### Threats
-- [Competitive pressure]
-- [Market change]
-- [Regulatory or economic risk]
+竞品独特优势：
+- 差异点1：
+- 差异点2：
+- 差异点3：
 
 ---
 
-## Capability Scoring Rubric
+### 营销分析
 
-Use this rubric to rate competitor capabilities consistently:
+#### 官网营销
 
-### Feature Completeness (1-5 scale)
+| 维度 | 内容 |
+|------|------|
+| **首页主推** | |
+| **核心宣传语** | |
+| **视觉风格** | |
+| **当前促销** | |
 
-**5 - Best in Class**
-- Feature set exceeds market standards
-- Industry-leading innovation
-- Comprehensive, mature capabilities
+#### 促销活动
 
-**4 - Strong**
-- All expected features present
-- Well-executed and reliable
-- Competitive with market leaders
+| 活动名称 | 促销力度 | 活动形式 | 活动周期 |
+|----------|----------|----------|----------|
+| [名称] | [折扣/赠品] | [形式] | [时间] |
 
-**3 - Adequate**
-- Core features present
-- Basic functionality works
-- Missing some advanced capabilities
+#### 内容营销
 
-**2 - Limited**
-- Only basic features
-- Notable gaps in functionality
-- Immature or inconsistent execution
-
-**1 - Weak**
-- Significant gaps
-- Poor execution
-- Below market standards
-
-### Market Position (1-5 scale)
-
-**5 - Market Leader**
-- Dominant market share
-- Strong brand recognition
-- Shapes industry direction
-
-**4 - Strong Player**
-- Significant market presence
-- Well-known brand
-- Competitive position secured
-
-**3 - Established**
-- Recognized in market
-- Stable customer base
-- Clear positioning
-
-**2 - Emerging**
-- Growing presence
-- Limited brand awareness
-- Finding product-market fit
-
-**1 - New Entrant**
-- Minimal market presence
-- Unknown brand
-- Early stage
-
-### Technology Innovation (1-5 scale)
-
-**5 - Pioneer**
-- Breakthrough technology
-- Industry-defining innovation
-- Sets new standards
-
-**4 - Innovative**
-- Advanced technology
-- Notable differentiation
-- Ahead of curve
-
-**3 - Current**
-- Modern technology
-- Market-standard approach
-- Keeps pace with trends
-
-**2 - Behind**
-- Aging technology
-- Playing catch-up
-- Missing recent innovations
-
-**1 - Legacy**
-- Outdated technology
-- Significant technical debt
-- Far behind market
+- **内容形式**：[博客/视频/直播等]
+- **更新频率**：
+- **主要主题**：
+- **内容质量**：⭐⭐⭐⭐⭐
 
 ---
 
-## Threat Level Assessment
+### 社媒表现
 
-### Critical Threat (🔴 Red)
-- Superior product in key areas
-- Strong market position with momentum
-- Significant funding or resources
-- Aggressive GTM strategy
-- **Action**: Immediate strategic response required
+#### 平台概览
 
-### High Threat (🟠 Orange)
-- Competitive product capabilities
-- Growing market presence
-- Well-funded with good execution
-- **Action**: Monitor closely, prepare competitive response
+| 平台 | 账号 | 粉丝数 | 发帖频率 | 互动率 |
+|------|------|--------|----------|--------|
+| X/Twitter | @xxx | | | |
+| 微博 | @xxx | | | |
+| 小红书 | @xxx | | | |
 
-### Moderate Threat (🟡 Yellow)
-- Adequate product, some gaps
-- Stable but not growing rapidly
-- Selective market focus
-- **Action**: Track developments, maintain awareness
+#### 用户评价
 
-### Low Threat (🟢 Green)
-- Significant product gaps
-- Limited market traction
-- Resource constraints
-- **Action**: Periodic monitoring sufficient
+**正面评价主题**：
+- [主题1]：[代表性评价]
+- [主题2]：[代表性评价]
 
-### Minimal Threat (⚪ Gray)
-- Early stage or pivoting
-- Unproven product-market fit
-- Different target market
-- **Action**: Awareness only
+**负面评价主题**：
+- [主题1]：[代表性评价]
+- [主题2]：[代表性评价]
+
+#### 近期营销动态
+
+| 时间 | 营销动态 | 互动数据 |
+|------|----------|----------|
+| [日期] | [活动描述] | [点赞/转发/评论] |
+
+---
+
+### 竞争评估
+
+#### 优势（有证据支撑）
+
+1. **[优势1]**：[证据来源]
+2. **[优势2]**：[证据来源]
+3. **[优势3]**：[证据来源]
+
+#### 劣势（有证据支撑）
+
+1. **[劣势1]**：[证据来源]
+2. **[劣势2]**：[证据来源]
+3. **[劣势3]**：[证据来源]
+
+#### 威胁等级
+
+- 威胁等级：🔴高 / 🟡中 / 🟢低
+- 判断依据：
+
+---
+
+## 对比分析模板
+
+### 产品对比矩阵
+
+| 维度 | 用户品牌 | 竞品A | 竞品B | 竞品C |
+|------|----------|-------|-------|-------|
+| **主推产品** | | | | |
+| **价格区间** | | | | |
+| **核心卖点** | | | | |
+| **新品节奏** | | | | |
+| **产品线广度** | | | | |
+
+**符号说明**：
+- ✅ 优势明显
+- ⚠️ 一般/有限
+- ❌ 劣势/缺失
+
+---
+
+### 定价对比
+
+| 价格带 | 用户品牌 | 竞品A | 竞品B | 竞品C |
+|--------|----------|-------|-------|-------|
+| **低价位** | ¥XX | ¥XX | ¥XX | ¥XX |
+| **中价位** | ¥XX | ¥XX | ¥XX | ¥XX |
+| **高价位** | ¥XX | ¥XX | ¥XX | ¥XX |
+
+**定价策略分析**：
+- 竞品A：[策略描述]
+- 竞品B：[策略描述]
+
+---
+
+### 营销对比
+
+| 维度 | 用户品牌 | 竞品A | 竞品B | 竞品C |
+|------|----------|-------|-------|-------|
+| **品牌Slogan** | | | | |
+| **视觉风格** | | | | |
+| **促销力度** | | | | |
+| **内容营销** | | | | |
+| **社媒活跃度** | | | | |
+
+---
+
+### 卖点关键词对比
+
+从官网和宣传材料提取的高频卖点词：
+
+| 竞品 | 卖点关键词 |
+|------|------------|
+| 用户品牌 | [词1], [词2], [词3], [词4], [词5] |
+| 竞品A | [词1], [词2], [词3], [词4], [词5] |
+| 竞品B | [词1], [词2], [词3], [词4], [词5] |
+| 竞品C | [词1], [词2], [词3], [词4], [词5] |
+
+**关键词洞察**：
+- 共同高频词：
+- 差异化词汇：
+- 缺失机会词：
+
+---
+
+## 评分标准
+
+### 产品竞争力（1-5分）
+
+| 评分 | 描述 |
+|------|------|
+| **5 - 领先** | 产品力超越市场标准，有明显差异化优势 |
+| **4 - 优秀** | 产品完整，执行到位，与头部竞品持平 |
+| **3 - 合格** | 核心功能齐全，缺少高级特性 |
+| **2 - 有限** | 仅有基础功能，存在明显短板 |
+| **1 - 薄弱** | 产品力不足，落后于市场 |
+
+### 营销影响力（1-5分）
+
+| 评分 | 描述 |
+|------|------|
+| **5 - 领先** | 品牌知名度高，营销创新，引领行业 |
+| **4 - 优秀** | 营销体系完善，有一定品牌影响力 |
+| **3 - 合格** | 常规营销执行，品牌有一定认知 |
+| **2 - 有限** | 营销投入少，品牌认知低 |
+| **1 - 薄弱** | 几乎无营销，品牌无存在感 |
+
+### 社媒表现（1-5分）
+
+| 评分 | 描述 |
+|------|------|
+| **5 - 活跃** | 高频更新，互动率高，用户评价正面 |
+| **4 - 良好** | 稳定更新，有一定互动，口碑不错 |
+| **3 - 一般** | 偶尔更新，互动一般，口碑中性 |
+| **2 - 低迷** | 更新少，互动低，有负面评价 |
+| **1 - 沉默** | 几乎无动态，或负面评价较多 |
+
+---
+
+## 威胁等级评估
+
+### 🔴 高威胁
+
+- 产品力强，有明显优势
+- 营销积极，市场声量大
+- 价格有竞争力
+- 新品节奏快
+- **应对**：需要立即制定竞争策略
+
+### 🟡 中威胁
+
+- 产品力与我方相当
+- 营销稳定，有一定市场份额
+- 在某些细分市场有优势
+- **应对**：持续关注，准备应对方案
+
+### 🟢 低威胁
+
+- 产品力弱于我方
+- 营销声量小
+- 目标市场有差异
+- **应对**：定期监测即可
+
+---
+
+## 数据来源标注
+
+分析中使用的数据来源应明确标注：
+
+| 来源类型 | 获取方式 | 可信度 |
+|----------|----------|--------|
+| 官网内容 | Firecrawl API | 高 |
+| 社媒数据 | Bird CLI | 高 |
+| 网络搜索 | web_search | 中 |
+| 用户评价 | 社媒/论坛 | 中 |
+| 行业报告 | 公开报告 | 高 |
+
+**标注格式**：
+- [官网] https://xxx.com
+- [社媒] @账号 - 时间
+- [搜索] 关键词 - 时间

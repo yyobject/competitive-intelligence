@@ -1,354 +1,345 @@
 ---
 name: competitive-intelligence
-description: Comprehensive competitive intelligence and market research framework. Use when the user requests competitive analysis, competitor research, market positioning analysis, product comparison, industry benchmarking, or wants to understand competitive landscape. Triggers include requests like "analyze competitors", "competitive research", "market analysis", "compare our product with competitors", "who are our main competitors", or "benchmark against industry".
+description: 竞品分析与市场情报研究。当用户请求竞品分析、竞争对手研究、产品对比或市场定位分析时触发。关键词包括"分析竞品"、"竞争对手"、"竞品研究"、"产品对比"、"市场分析"等。
 ---
 
-# Competitive Intelligence Research
+# 竞品情报分析
 
-A systematic framework for conducting comprehensive competitive analysis that combines web research, social media monitoring, and structured reporting.
+基于工具驱动的竞品分析框架，聚焦于竞品官网内容、产品信息和社媒表现。
 
-## Overview
+## Required Tools
 
-This skill guides Claude through a multi-phase competitive intelligence process:
+本 Skill 依赖以下工具完成竞品分析：
 
-1. **Scope Definition** - Identify targets and research dimensions
-2. **Multi-Source Intelligence Gathering** - Web, social media, and public data
-3. **Structured Analysis** - Compare capabilities, positioning, and strategies
-4. **Strategic Insights** - Identify gaps, opportunities, and threats
-5. **Executive Reporting** - Generate actionable intelligence reports
+### 1. web_search (内置)
+
+用于查询竞品列表和官网URL。
+
+```
+使用方式：直接调用 web_search 工具
+示例查询：
+- "[品牌名] 竞争对手有哪些"
+- "[品牌名] competitors"
+- "[竞品名] 官网"
+```
+
+### 2. Firecrawl API
+
+用于深度抓取竞品官网的结构化内容，包括产品列表、宣传语、图片等。
+
+**配置要求**：
+- API Key: 环境变量 `FIRECRAWL_API_KEY`
+- 端点: `https://api.firecrawl.dev/v1/scrape`
+
+**调用方式**：
+
+```bash
+# 基础抓取 - 获取页面 Markdown 内容
+curl -X POST 'https://api.firecrawl.dev/v1/scrape' \
+  -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "url": "https://竞品官网.com",
+    "formats": ["markdown"]
+  }'
+
+# 深度抓取 - 获取更多结构化信息
+curl -X POST 'https://api.firecrawl.dev/v1/scrape' \
+  -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "url": "https://竞品官网.com/products",
+    "formats": ["markdown", "html"],
+    "onlyMainContent": true
+  }'
+```
+
+**重点抓取页面**：
+- 首页：品牌定位、核心宣传语
+- 产品页：产品列表、新品、主推品
+- 促销页：优惠活动、营销策略
+- About页：品牌故事（简要）
+
+### 3. Bird CLI
+
+用于获取 X/Twitter 社媒情报，分析品牌声量和用户反馈。
+
+**安装**：
+```bash
+npm install -g @steipete/bird
+# 或
+brew install steipete/tap/bird
+```
+
+**认证**：使用 cookie 认证，通过 `--auth-token` 和 `--ct0` 参数，或配置 `~/.config/bird/config.json5`
+
+**常用命令**：
+
+```bash
+# 搜索品牌相关推文
+bird search "品牌名" -n 20
+
+# 搜索品牌+产品关键词
+bird search "品牌名 新品" -n 15
+
+# 查看品牌官方账号推文
+bird user-tweets @品牌官方账号 -n 30
+
+# 获取 JSON 格式输出（便于分析）
+bird search "品牌名" -n 20 --json
+```
+
+---
 
 ## Workflow
 
-### Phase 1: Scope Definition
+### Step 1: 确定竞品范围
 
-Begin every competitive intelligence task by clarifying:
+**场景A：用户未提供竞品**
 
-**1. Research Targets**
-- Primary competitors (direct substitutes)
-- Secondary competitors (adjacent solutions)
-- Emerging players (potential disruptors)
-- Market leaders (benchmark standards)
+使用 `web_search` 查询潜在竞品：
 
-**2. Analysis Dimensions** (select relevant ones):
-- Product/Service capabilities
-- Pricing and business model
-- Market positioning and messaging
-- Technology stack and architecture
-- Customer segments and use cases
-- Content and marketing strategy
-- Social media presence and engagement
-- Recent news and developments
-- Team size and funding
-- Strengths, weaknesses, opportunities, threats
+```
+搜索示例：
+- "[用户品牌] 主要竞争对手"
+- "[用户品牌] vs"
+- "[行业] 头部品牌"
+```
 
-**3. Intelligence Priorities**
-- Strategic (market positioning, vision)
-- Tactical (features, pricing, marketing)
-- Operational (technology, processes, team)
+提取 **1-3 个** 核心竞品，获取其：
+- 品牌名称
+- 官网 URL
+- 简要定位（一句话）
 
-Ask clarifying questions if the user's request is ambiguous. Default to comprehensive analysis if no specific focus is provided.
+**场景B：用户已提供竞品**
 
-### Phase 2: Intelligence Gathering
+直接使用 `web_search` 获取竞品官网：
 
-Execute a systematic multi-source research process:
+```
+搜索示例：
+- "[竞品名] 官网"
+- "[竞品名] official website"
+```
 
-#### A. Official Sources (Primary Intelligence)
+**输出格式**：
 
-For each competitor, research:
+| 竞品 | 官网 | 定位 |
+|------|------|------|
+| 竞品A | https://xxx.com | 一句话定位 |
+| 竞品B | https://yyy.com | 一句话定位 |
 
-**1. Company Website**
-- Use `web_fetch` to retrieve homepage, product pages, pricing, about page
-- Extract: value proposition, key features, target audience, differentiators
-- Note: messaging tone, visual branding, positioning statements
+---
 
-**2. Product Documentation**
-- Technical capabilities, API documentation, integration guides
-- Use cases, tutorials, and best practices
-- Technology stack indicators
+### Step 2: 官网深度分析 (Firecrawl)
 
-**3. Pricing Pages**
-- Pricing tiers, feature gating, free trials
-- Business model (SaaS, usage-based, enterprise)
-- Comparison with user's pricing if available
+对每个竞品官网，使用 Firecrawl API 抓取关键页面：
 
-**4. Recent News & Press**
-- Use `web_search` for "[competitor] news 2024|2025|2026"
-- Funding announcements, product launches, partnerships
-- Executive changes, acquisitions, expansions
+**必抓页面**：
 
-#### B. Social Media Intelligence (Market Perception)
+1. **首页** - 获取品牌核心宣传语、视觉风格、主推内容
+2. **产品/商品页** - 产品列表、分类、价格区间
+3. **新品/上新页** - 最新产品、上市时间、卖点
 
-For each competitor, analyze:
+**分析维度**：
 
-**1. Platform Presence**
-- Search for official accounts: LinkedIn, Twitter/X, Reddit, Product Hunt
-- Follower counts, posting frequency, engagement rates
-- Content themes and messaging consistency
+```markdown
+## [竞品名] 官网分析
 
-**2. Community Sentiment**
-- User discussions, reviews, comparisons
-- Common praise points and pain points
-- Customer support responsiveness
+### 品牌定位
+- 核心 Slogan：
+- 品牌调性：
+- 目标人群：
 
-**3. Thought Leadership**
-- Blog content, whitepapers, case studies
-- Conference presence, webinars, podcasts
-- Industry influence indicators
+### 产品矩阵
+- 主推产品（1-3个）：
+- 新品动态：
+- 价格区间：
+- 产品卖点关键词：
 
-#### C. Third-Party Intelligence
+### 营销策略
+- 当前促销活动：
+- 宣传重点：
+- 视觉风格特点：
+```
 
-**1. Review Sites & Comparisons**
-- G2, Capterra, TrustRadius reviews
-- Reddit threads, HackerNews discussions
-- Industry analyst reports (if available)
+**Firecrawl 调用示例**：
 
-**2. Competitive Comparison Pages**
-- Search "[competitor A] vs [competitor B]"
-- Note how competitors position against each other
-- Identify disputed claims or unique angles
+```bash
+# 抓取首页
+curl -X POST 'https://api.firecrawl.dev/v1/scrape' \
+  -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "https://competitor.com", "formats": ["markdown"]}'
 
-### Phase 3: Structured Analysis
+# 抓取产品页
+curl -X POST 'https://api.firecrawl.dev/v1/scrape' \
+  -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"url": "https://competitor.com/products", "formats": ["markdown"]}'
+```
 
-Organize gathered intelligence using the analysis framework in `references/analysis-framework.md`.
+---
 
-Key components:
+### Step 3: 社媒情报收集 (Bird)
 
-**Competitive Positioning Matrix**
+使用 Bird CLI 获取竞品在 X/Twitter 上的表现：
 
-For each competitor, document:
+**执行命令**：
 
-1. **Product Capabilities**
-   - Core features (categorize by function)
-   - Unique capabilities or differentiation
-   - Technical architecture or approach
-   - Integration ecosystem
-   - Rating: ⭐⭐⭐⭐⭐ (relative to market leaders)
+```bash
+# 搜索品牌提及
+bird search "[竞品名]" -n 20
 
-2. **Market Position**
-   - Target customer segments (SMB, Mid-Market, Enterprise)
-   - Industry verticals or use cases
-   - Geographic focus
-   - Market share indicators (if available)
+# 搜索品牌+新品
+bird search "[竞品名] 新品" -n 10
 
-3. **Business Model**
-   - Pricing strategy (value, premium, freemium)
-   - Revenue model (subscription, usage, licensing)
-   - Sales approach (self-serve, sales-led, hybrid)
+# 查看官方账号动态
+bird user-tweets @竞品官方账号 -n 20
+```
 
-4. **Marketing & Messaging**
-   - Core value proposition
-   - Key messaging themes
-   - Content marketing approach
-   - Social media engagement level
+**分析维度**：
 
-5. **Strengths & Weaknesses** (evidence-based)
-   - Competitive advantages
-   - Gaps or limitations
-   - Customer pain points from reviews
+```markdown
+## [竞品名] 社媒表现
 
-### Phase 4: Strategic Insights
+### 品牌声量
+- 近期提及量：
+- 讨论热度：
 
-Synthesize analysis into actionable intelligence:
+### 用户反馈
+- 正面评价关键词：
+- 负面评价关键词：
+- 用户关注点：
 
-#### Gap Analysis
+### 营销动态
+- 近期营销活动：
+- 互动形式：
+- KOL合作：
+```
 
-**1. Feature Gaps**
-- Capabilities competitors have that user lacks
-- Capabilities user has that competitors lack
-- Underserved customer needs in the market
+---
 
-**2. Positioning Gaps**
-- Messaging angles competitors aren't using
-- Customer segments underserved by competitors
-- Market trends competitors are missing
+### Step 4: 综合分析与报告
 
-#### Threat Assessment
+基于收集的信息，生成竞品分析报告。
 
-**1. Competitive Threats**
-- Competitors with superior capabilities
-- Aggressive pricing or GTM strategies
-- Well-funded emerging players
+**报告结构**（精简版）：
 
-**2. Market Trends**
-- Technology shifts affecting competitive landscape
-- Customer preference changes
-- Regulatory or industry developments
+```markdown
+# 竞品分析报告：[用户品牌] vs [竞品列表]
 
-#### Opportunity Identification
+## 1. 执行摘要
+- 核心发现（3-5条）
+- 主要威胁
+- 差异化机会
+- 行动建议
 
-**1. Differentiation Opportunities**
-- Unique value propositions to emphasize
-- Underserved use cases to target
-- Feature combinations competitors lack
+## 2. 竞品概览
+| 维度 | 竞品A | 竞品B | 竞品C |
+|------|-------|-------|-------|
+| 官网 | URL | URL | URL |
+| 定位 | ... | ... | ... |
+| 主推产品 | ... | ... | ... |
+| 价格区间 | ... | ... | ... |
 
-**2. Strategic Moves**
-- Partnership opportunities
-- Acquisition targets
-- Market expansion possibilities
+## 3. 产品对比分析
+### 3.1 产品矩阵对比
+### 3.2 新品动态
+### 3.3 定价策略
 
-### Phase 5: Report Generation
+## 4. 营销策略对比
+### 4.1 品牌宣传语对比
+### 4.2 促销活动对比
+### 4.3 社媒表现对比
 
-Create a structured competitive intelligence report following the format in `references/report-template.md`.
+## 5. 竞争建议
+### 5.1 产品层面
+### 5.2 营销层面
+### 5.3 差异化方向
 
-**Report Structure:**
+## 附录：数据来源
+- 官网抓取时间
+- 社媒数据时间
+- 参考链接
+```
 
-1. **Executive Summary** (1 page)
-   - Key findings and strategic implications
-   - Critical threats and opportunities
-   - Recommended actions
-
-2. **Competitive Landscape Overview**
-   - Market map with competitor positioning
-   - Market size and growth indicators
-   - Key trends and dynamics
-
-3. **Detailed Competitor Profiles** (1-2 pages each)
-   - Company overview and background
-   - Product capabilities analysis
-   - Go-to-market strategy
-   - Strengths, weaknesses, and market position
-   - Recent developments and trajectory
-
-4. **Comparative Analysis**
-   - Feature comparison matrix
-   - Pricing comparison
-   - Market positioning map
-   - Technology comparison
-
-5. **Strategic Recommendations**
-   - Prioritized action items
-   - Differentiation strategy
-   - Competitive response playbook
-   - Investment recommendations
-
-6. **Appendices**
-   - Source links and references
-   - Detailed research notes
-   - Raw data and metrics
+---
 
 ## Report Format
 
-Generate the final report as a single-file HTML document with a professional, executive-ready layout. Follow these formatting guidelines:
+生成 HTML 格式报告，遵循以下规范：
 
-- Use a clear visual hierarchy with titles, section headers, and concise paragraphs
-- Include comparison tables for feature/pricing analysis
-- Add simple visual elements where beneficial (icons, dividers, emphasis blocks)
-- Cite sources with hyperlinks
-- Use executive-friendly language (concise, actionable)
-- Highlight key insights with emphasis
-- Keep the layout dense but readable; avoid excessive whitespace
-- Do not include date information in the report opening
+**布局要求**：
+- 使用 Tailwind CSS 实现响应式布局
+- 清晰的视觉层级：标题、章节、段落
+- 使用表格展示对比数据
+- 简洁专业的配色方案
 
-【Visual Content Enhancement】
-- Generate illustrations only in specific scenarios: creative design, product concepts, packaging design, brand visual concepts, etc.
-- Strictly prohibit: drawing people, flowcharts, architecture diagrams, complex technical charts, etc.
-- **STRICTLY PROHIBITED**: Absolutely forbidden to use image generation APIs to create any charts, tables, data visualizations, statistical graphs, flowcharts, or any content requiring real data sources. Image generation APIs cannot input credible data sources, and generated charts will contain false data and be misleading.
-- Images should be closely related to research findings, used to visualize design concepts or product directions
-- Each image should have clear explanatory text explaining its relevance to research content
-- Focus on simple design element presentation, avoid complex graphics
-- Control image quantity appropriately, avoid too many images affecting readability
+**内容要求**：
+- 聚焦产品和营销信息，不要过多公司背景
+- 数据驱动，引用具体来源
+- 结论可行，建议具体
+- 不包含日期信息
 
-【Image Generation】
-Image Styling Requirements:
-- Must limit maximum width to 100% using Tailwind CSS class max-w-full or directly add inline style="max-width: 100%"
-- Ensure responsive display across different devices
-Image Strategy:
-- Multi-element combination: Single image can show product series, design variants, color combinations, multi-angle views
-- Text handling principle: If research content requires showing brand names, product identifiers, or other text information, specify clearly in prompt; otherwise focus on pure visual elements: appearance, colors, materials, shapes, textures
-- Each image needs clear explanation of its relevance to research content
-English Prompt Creation Requirements (Professional Text-to-Image Artist Perspective):
-- Use professional visual art terminology and descriptive approaches
-- Build layered and detailed scene descriptions
-- Product-related: Include brand, category, key features (e.g., "Apple iPhone sleek black metal frame with Apple logo, minimalist design, premium materials, studio lighting")
-- Packaging design: Multi-angle visual presentation (e.g., "product packaging design, front view and side angle, detailed close-up with brand identity, modern typography, clean composition")
-- Brand visuals: Convey style and tone (e.g., "modern minimalist aesthetic, blue and white color palette, tech-inspired design language, clean typography, balanced composition")
-- Pure visual design: Specify "no text, pure visual design focus, emphasis on form and color"
-- Artistic direction vocabulary: Use professional terms like lighting, composition, texture, color harmony, visual hierarchy, aesthetic balance
-- Ratios: square/landscape/portrait
+**技术要求**：
+- 单文件 HTML，包含所有样式
+- 不使用外部图片链接
+- 图片宽度限制 `max-w-full`
 
-【Technical Implementation】
-- Use Tailwind CSS for responsive layouts
-- Optimize layouts for different screen sizes
-- All styles and content should be contained within a single HTML file
-- No external image links or resources (except image generation API)
-- Avoid generating invalid links and URLs
-- Do not use complex CSS charts or visualizations
-- Do not include date information in the report opening
-- Your response should contain only ready-to-use HTML code, starting with <!DOCTYPE html>.
-
-## Output Format
-
-### Step 1: Generate HTML Report
-Create the HTML report with all content and save it (and any static assets like images) to a folder:
-
-- Single HTML file: `{base_dir}/{Project-Name}/report.html`
-- Or folder with assets: `{base_dir}/{Project-Name}/report/` (containing `index.html` and images)
-
-### Step 2: (Optional) Convert to PDF
-Use the conversion script to generate the final PDF:
-
-**For single HTML file:**
-```bash
-uv run {baseDir}/scripts/html_to_pdf.py --html ../report.html --output {base_dir}/{Project-Name}/report.pdf
+**输出路径**：
+```
+{base_dir}/{项目名}/report.html
 ```
 
-**For folder with HTML and assets:**
-```bash
-uv run {baseDir}/scripts/html_to_pdf.py --folder ../report/ --output ../report.pdf
+---
+
+## 注意事项
+
+### 工具调用顺序
+
+```
+1. web_search → 获取竞品列表和官网
+2. firecrawl  → 抓取官网内容
+3. bird       → 获取社媒数据
+4. 生成报告   → HTML 输出
 ```
 
-The script will:
-- Handle relative image paths correctly
-- Generate a professional PDF
-- Print `MEDIA:` line for auto-attachment
+### 信息筛选原则
 
-## Best Practices
+**保留**：
+- 产品信息（名称、卖点、价格）
+- 营销内容（宣传语、促销、视觉）
+- 用户反馈（社媒评价）
+- 竞争建议（可执行）
 
-### Research Quality
+**省略**：
+- 公司成立时间、融资历史
+- 团队规模、办公地点
+- 股权结构、投资人
+- 过于宏观的行业分析
 
-- **Verify Information**: Cross-reference claims across multiple sources
-- **Date Relevance**: Prioritize recent information (last 6-12 months)
-- **Avoid Speculation**: Distinguish facts from assumptions
-- **Competitive Objectivity**: Present balanced analysis without bias
+### 常见场景
 
-### Efficient Execution
+**快速竞品扫描**：
+- 1-2个竞品，聚焦官网和产品
+- 跳过深度社媒分析
+- 输出精简报告
 
-- **Parallel Research**: Gather information from multiple competitors simultaneously when possible
-- **Progressive Disclosure**: Start with high-level overview, then drill into priority areas
-- **Smart Caching**: Reuse information from previous searches when applicable
-- **Source Prioritization**: Official sources > Recent news > Third-party reviews > Forum discussions
+**深度竞品研究**：
+- 3个竞品，全流程分析
+- 包含社媒情报
+- 输出完整报告
 
-### User Collaboration
+**新品追踪**：
+- 聚焦竞品新品页面
+- 重点分析上新节奏和卖点
+- 输出新品对比表
 
-- **Clarify Scope Early**: Confirm targets and priorities before deep research
-- **Incremental Updates**: Share key findings as research progresses for long analyses
-- **Flexible Depth**: Adjust detail level based on user needs and time constraints
-- **Iterative Refinement**: Offer to expand specific sections or add competitors
+---
 
-## Common Use Cases
+## Limitations
 
-**Product Launch Competitive Analysis**
-Research 3-5 direct competitors to inform product positioning and feature prioritization.
-
-**Pricing Strategy Research**
-Deep dive into competitor pricing models, tiers, and packaging to inform pricing decisions.
-
-**Market Entry Assessment**
-Comprehensive analysis of established players and market dynamics before entering new market.
-
-**Competitive Positioning Refresh**
-Periodic update on competitor movements to refine messaging and differentiation.
-
-**Investment Due Diligence**
-Thorough competitive landscape analysis for potential investment or acquisition targets.
-
-**Sales Enablement**
-Competitor battlecards and comparison guides to support sales conversations.
-
-## Limitations & Disclaimers
-
-- **Public Information Only**: Cannot access proprietary data, internal documents, or paid databases
-- **Point-in-Time Analysis**: Intelligence is current as of research date; markets evolve rapidly
-- **No Financial Advice**: Analysis is informational; not investment or business advice
-- **Ethical Boundaries**: No social engineering, impersonation, or unauthorized access
-- **Source Reliability**: Third-party claims and reviews may be biased or outdated
+- 仅使用公开信息，无法获取内部数据
+- 社媒数据依赖 Bird CLI 认证状态
+- Firecrawl 可能无法抓取部分动态加载页面
+- 分析结论仅供参考，不构成商业决策建议
